@@ -1,4 +1,4 @@
-import { headers } from 'next/headers';
+import { headers } from "next/headers";
 
 // Shop configuration from Dispatch Worker headers
 interface ShopConfig {
@@ -12,7 +12,7 @@ interface ShopConfig {
 
 async function getShopConfig(): Promise<ShopConfig | null> {
   const headersList = await headers();
-  const configHeader = headersList.get('x-shop-config');
+  const configHeader = headersList.get("x-shop-config");
 
   if (configHeader) {
     try {
@@ -23,28 +23,28 @@ async function getShopConfig(): Promise<ShopConfig | null> {
   }
 
   // Fallback to individual headers
-  const shopSlug = headersList.get('x-shop-slug');
-  const apiUrl = headersList.get('x-api-url');
+  const shopSlug = headersList.get("x-shop-slug");
+  const apiUrl = headersList.get("x-api-url");
 
   if (shopSlug) {
     return {
-      shopId: headersList.get('x-shop-id') || '',
+      shopId: headersList.get("x-shop-id") || "",
       shopSlug,
-      templateName: 'unknown',
-      templateVersion: 'unknown',
-      apiUrl: apiUrl || process.env.NEXT_PUBLIC_API_URL || '',
-      currency: 'PLN',
+      templateName: "unknown",
+      templateVersion: "unknown",
+      apiUrl: apiUrl || process.env.NEXT_PUBLIC_API_URL || "",
+      currency: "PLN",
     };
   }
 
   // Development fallback to env vars
   return {
-    shopId: '',
-    shopSlug: process.env.NEXT_PUBLIC_SHOP_SLUG || '',
-    templateName: 'development',
-    templateVersion: '0.0.0',
-    apiUrl: process.env.NEXT_PUBLIC_API_URL || '',
-    currency: 'PLN',
+    shopId: "",
+    shopSlug: process.env.NEXT_PUBLIC_SHOP_SLUG || "",
+    templateName: "development",
+    templateVersion: "0.0.0",
+    apiUrl: process.env.NEXT_PUBLIC_API_URL || "",
+    currency: "PLN",
   };
 }
 
@@ -53,7 +53,7 @@ export default async function Home() {
 
   return (
     <div className="flex flex-col items-center justify-center min-h-screen p-8">
-      <h1 className="text-4xl font-bold mb-4">Welcome to your storefront</h1>
+      <h1 className="text-4xl font-bold mb-4">Welcome to your storefront :)</h1>
       <p className="text-lg text-gray-600 mb-8">
         Your DoSwiftly Commerce storefront is ready to be customized.
       </p>
@@ -63,15 +63,21 @@ export default async function Home() {
         <dl className="space-y-2">
           <div>
             <dt className="text-sm text-gray-500">Shop Slug</dt>
-            <dd className="font-mono text-sm">{config?.shopSlug || 'Not configured'}</dd>
+            <dd className="font-mono text-sm">
+              {config?.shopSlug || "Not configured"}
+            </dd>
           </div>
           <div>
             <dt className="text-sm text-gray-500">API URL</dt>
-            <dd className="font-mono text-sm">{config?.apiUrl || 'Not configured'}</dd>
+            <dd className="font-mono text-sm">
+              {config?.apiUrl || "Not configured"}
+            </dd>
           </div>
           <div>
             <dt className="text-sm text-gray-500">Template</dt>
-            <dd className="font-mono text-sm">{config?.templateName} v{config?.templateVersion}</dd>
+            <dd className="font-mono text-sm">
+              {config?.templateName} v{config?.templateVersion}
+            </dd>
           </div>
           <div>
             <dt className="text-sm text-gray-500">Currency</dt>
